@@ -1,0 +1,109 @@
+/*!
+ * Flinks – "Retrieve financial data" illustration. Production stylesheet: every rule is scoped under .flx-retrieve-financial-data.
+ * Design frame 720 × 500 px, scaled as a whole by animation.js (--flx-s).
+ * Config custom properties: --flx-width, --flx-max-width, --flx-height, --flx-bg, --flx-font-family,
+ *   --flx-text, --flx-muted, --flx-accent, --flx-accent-soft, --flx-accent-dim, --flx-red, --flx-red-soft
+ */
+.flx-retrieve-financial-data {
+  all: initial; --flx-s: 1; --flx-tx: 0px; --flx-ty: 0px;
+  display: block; position: relative; box-sizing: border-box;
+  width: var(--flx-width, 100%); max-width: var(--flx-max-width, 720px); height: var(--flx-height, auto);
+  aspect-ratio: 720 / 500; overflow: hidden; contain: layout paint style;
+  color: var(--flx-text, #1B1B3C);
+  font-family: var(--flx-font-family, 'Flinks Inter', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+  line-height: normal; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-size-adjust: 100%; -webkit-text-size-adjust: 100%;
+}
+.flx-retrieve-financial-data:not([data-flx-ready]) { visibility: hidden; }
+/* Defensive baseline: neutralises generic host rules ("* {letter-spacing}", "div {border}", "span {display:block}" …).
+   Component rules below have higher specificity and re-apply the real values. */
+.flx-retrieve-financial-data *, .flx-retrieve-financial-data *::before, .flx-retrieve-financial-data *::after {
+  box-sizing: border-box; margin: 0; padding: 0; border: 0 solid transparent; outline: 0; background: none; box-shadow: none;
+  font: inherit; color: inherit; letter-spacing: inherit; word-spacing: normal; text-transform: none; text-shadow: none; text-decoration: none;
+  transition: none; animation: none;
+}
+.flx-retrieve-financial-data div, .flx-retrieve-financial-data p { display: block; }
+.flx-retrieve-financial-data span, .flx-retrieve-financial-data strong, .flx-retrieve-financial-data em, .flx-retrieve-financial-data b { display: inline; }
+.flx-retrieve-financial-data b, .flx-retrieve-financial-data strong { font-weight: 700; }   /* restore UA emphasis removed by the reset (component rules override where needed) */
+.flx-retrieve-financial-data em { font-style: italic; }
+.flx-retrieve-financial-data svg { display: block; max-width: none; max-height: none; }
+
+.flx-retrieve-financial-data .flx-scaler { position: absolute; left: 0; top: 0; width: 720px; height: 500px; transform-origin: 0 0; transform: translate(var(--flx-tx), var(--flx-ty)) scale(var(--flx-s)); }
+.flx-retrieve-financial-data .flx-stage { position: relative; width: 720px; height: 500px; border-radius: 24px; overflow: hidden; color: var(--flx-text, #1B1B3C); background: var(--flx-bg, #EAFAFF); }
+.flx-retrieve-financial-data.is-static *, .flx-retrieve-financial-data.is-static *::before { transition: none !important; animation: none !important; }
+
+/* ---- component ---- */
+.flx-retrieve-financial-data [data-flx="canvas"] { position:absolute;left:0;top:0;transform-origin:0 0;background:#EAFAFF;border-radius:24px;overflow:hidden }
+.flx-retrieve-financial-data .flx-abs { position:absolute }
+.flx-retrieve-financial-data .flx-gb { padding:4px;background:linear-gradient(160deg,#8FD6F2 0%,#DDF3FB 50%,#A9DFF5 100%);border-radius:24px;box-shadow:0 22px 44px -16px rgba(0,172,228,.5) }
+.flx-retrieve-financial-data .flx-in { background:#fff;border-radius:20px;overflow:hidden;position:relative }
+.flx-retrieve-financial-data svg.flx-i { width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round }
+.flx-retrieve-financial-data .flx-abs { position:absolute }
+.flx-retrieve-financial-data .flx-gr { position:absolute;left:0;top:0;width:720px;height:500px;pointer-events:none }
+.flx-retrieve-financial-data .flx-gr>* { pointer-events:none }
+.flx-retrieve-financial-data .flx-spn { animation:flx-rf-spin 1.1s linear infinite }
+@keyframes flx-rf-spin {to{transform:rotate(360deg)}}
+.flx-retrieve-financial-data .flx-pl, .flx-retrieve-financial-data .flx-rb, .flx-retrieve-financial-data .flx-cb { transition:background .35s,border-color .35s }
+.flx-retrieve-financial-data .flx-rb i, .flx-retrieve-financial-data .flx-cb i { transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .3s }
+.flx-retrieve-financial-data .flx-sp.flx-sel .flx-pl { background:#EAF7FD!important;border-color:#00ACE4!important }
+.flx-retrieve-financial-data .flx-rb i { transform:scale(0) }
+.flx-retrieve-financial-data .flx-sp.flx-sel .flx-rb { border-color:#00ACE4!important }
+.flx-retrieve-financial-data .flx-sp.flx-sel .flx-rb i { transform:scale(1) }
+.flx-retrieve-financial-data .flx-cb svg { opacity:0;transform:scale(.4);transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s }
+.flx-retrieve-financial-data .flx-sp.flx-sel .flx-cb { background:#00ACE4!important;border-color:#00ACE4!important }
+.flx-retrieve-financial-data .flx-sp.flx-sel .flx-cb svg { opacity:1;transform:none }
+.flx-retrieve-financial-data .flx-an.flx-fx, .flx-retrieve-financial-data .flx-an.flx-fx:not(.flx-v) { transition-duration:.28s,.28s!important;transition-timing-function:ease!important }
+.flx-retrieve-financial-data .flx-sk { background:linear-gradient(90deg,#edf0f5 25%,#f8f9fc 50%,#edf0f5 75%);background-size:200% 100%;animation:flx-rf-sh 1.3s linear infinite;border-radius:6px }
+@keyframes flx-rf-sh {to{background-position:-200% 0}}
+.flx-retrieve-financial-data .flx-ph, .flx-retrieve-financial-data .flx-ty, .flx-retrieve-financial-data .flx-f5 { transition:opacity .25s }
+.flx-retrieve-financial-data .flx-dt { position:absolute;left:0;top:0;width:5.6px;height:5.6px;margin:0;border-radius:50%;background:#00ACE4;opacity:0;offset-rotate:0deg;z-index:0!important;pointer-events:none }
+.flx-retrieve-financial-data .flx-an.flx-an-f { transform:none }
+.flx-retrieve-financial-data .flx-cb1 { transition:top 1.3s cubic-bezier(.45,0,.2,1),height 1.3s cubic-bezier(.45,0,.2,1),left 1.3s cubic-bezier(.45,0,.2,1),width 1.3s cubic-bezier(.45,0,.2,1) }
+.flx-retrieve-financial-data .flx-an.flx-ff, .flx-retrieve-financial-data .flx-an.flx-ff:not(.flx-v) { transition-duration:.18s,.18s!important;transition-timing-function:ease-out!important }
+.flx-retrieve-financial-data .flx-an.flx-fs, .flx-retrieve-financial-data .flx-an.flx-fs:not(.flx-v) { transition-duration:.65s,.65s!important;transition-timing-function:ease-in-out!important }
+.flx-retrieve-financial-data .flx-launch { transition:transform .4s cubic-bezier(.3,.7,.3,1) }
+.flx-retrieve-financial-data .flx-launch.flx-press { transform:scale(.975) }
+.flx-retrieve-financial-data .flx-stp { background:#f1f3f8!important;transition:background .6s ease }
+.flx-retrieve-financial-data .flx-status.flx-on .flx-stp { background:#e7f6ee!important }
+.flx-retrieve-financial-data .flx-stt.flx-n { transition:opacity .2s ease }
+.flx-retrieve-financial-data .flx-stt.flx-g { transition:opacity .4s ease .2s;opacity:0 }
+.flx-retrieve-financial-data .flx-status.flx-on .flx-stt.flx-g { opacity:1 }
+.flx-retrieve-financial-data .flx-status.flx-on .flx-stt.flx-n { opacity:0 }
+.flx-retrieve-financial-data .flx-abs.flx-gr.flx-mv { transition:transform 1.3s cubic-bezier(.45,0,.2,1) }
+.flx-retrieve-financial-data .flx-sv, .flx-retrieve-financial-data .flx-a .flx-sv .flx-ck { transition:background .4s,box-shadow .4s }
+.flx-retrieve-financial-data .flx-pbtn { transition:transform .16s ease }
+.flx-retrieve-financial-data .flx-press { transform:scale(.95) }
+.flx-retrieve-financial-data .flx-an { opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.25,1);will-change:opacity,transform;backface-visibility:hidden }
+.flx-retrieve-financial-data .flx-an-r { transform:translateX(56px) }
+.flx-retrieve-financial-data .flx-an-l { transform:translateX(-48px) }
+.flx-retrieve-financial-data .flx-an-dn { transform:translateY(-26px) }
+.flx-retrieve-financial-data .flx-an-pop { transform:scale(.55) }
+.flx-retrieve-financial-data .flx-an-grow { opacity:1;transform:scaleY(0);transform-origin:50% 100% }
+.flx-retrieve-financial-data .flx-an.flx-an-pop { transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1) }
+.flx-retrieve-financial-data .flx-an.flx-v { opacity:1;transform:none }
+.flx-retrieve-financial-data .flx-big, .flx-retrieve-financial-data .flx-amt .flx-big, .flx-retrieve-financial-data .flx-sum b { font-variant-numeric:tabular-nums }
+.flx-retrieve-financial-data .flx-tick { transition:background .35s,box-shadow .35s,color .35s }
+.flx-retrieve-financial-data .flx-tick svg { transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1) }
+.flx-retrieve-financial-data .flx-tick.flx-pend { background:#fff;box-shadow:inset 0 0 0 2px #C5CCDA;color:transparent }
+.flx-retrieve-financial-data .flx-tick.flx-pend svg { opacity:0;transform:scale(.3) }
+@keyframes flx-rf-pulse {50%{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 6px rgba(0,172,228,.2)}}
+.flx-retrieve-financial-data .flx-tick.flx-hold.flx-pulse { animation:flx-rf-pulse 1.4s ease-in-out infinite }
+.flx-retrieve-financial-data .flx-prog i { transition:width 1s cubic-bezier(.4,0,.2,1) }
+.flx-retrieve-financial-data .flx-hubsvg path { opacity:0;transition:opacity .6s ease }
+.flx-retrieve-financial-data .flx-hubsvg.flx-on path { opacity:1 }
+.flx-retrieve-financial-data .flx-abs.flx-mv { transition:transform 1.3s cubic-bezier(.45,0,.2,1) }
+.flx-retrieve-financial-data .flx-an.flx-an-slow { transition:opacity .9s ease,transform 1.3s cubic-bezier(.2,.8,.25,1) }
+.flx-retrieve-financial-data .flx-an:not(.flx-v) { transition-timing-function:ease-in,cubic-bezier(.8,.2,1,.25) }
+.flx-retrieve-financial-data .flx-an.flx-an-pop:not(.flx-v) { transition-timing-function:ease-in,ease-in }
+.flx-retrieve-financial-data .flx-pbtn.flx-off { background:#C9D2E0!important;color:#fff;transition:background .4s }
+.flx-retrieve-financial-data .flx-nt *, .flx-retrieve-financial-data .flx-nt *::after { transition:none!important;animation:none!important }
+.flx-retrieve-financial-data .flx-abs.flx-a .flx-rows, .flx-retrieve-financial-data .flx-abs.flx-a .flx-pbtn.flx-xp { max-height:300px;overflow:hidden;transition:max-height .9s cubic-bezier(.4,0,.2,1),margin .9s cubic-bezier(.4,0,.2,1),opacity .5s ease,transform .6s cubic-bezier(.2,.8,.25,1) }
+.flx-retrieve-financial-data .flx-abs.flx-a.flx-col .flx-rows, .flx-retrieve-financial-data .flx-abs.flx-a.flx-col .flx-pbtn.flx-xp { max-height:0!important;margin-top:0!important;opacity:0 }
+.flx-retrieve-financial-data [data-flx="cur"] { position:absolute;left:0;top:0;width:22px;height:26px;z-index:60;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(27,27,60,.3)) }
+.flx-retrieve-financial-data [data-flx="cur"] svg { display:block;transition:transform .15s }
+.flx-retrieve-financial-data [data-flx="cur"].flx-clk svg { transform:scale(.8) }
+.flx-retrieve-financial-data [data-flx="cur"]::after { content:"";position:absolute;left:-12px;top:-12px;width:28px;height:28px;border-radius:50%;border:2px solid rgba(0,172,228,.75);opacity:0 }
+.flx-retrieve-financial-data [data-flx="cur"].flx-clk::after { animation:flx-rf-rip .5s ease-out }
+@keyframes flx-rf-rip {0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
+.flx-retrieve-financial-data .flx-dot { position:absolute;left:0;top:0;width:9px;height:9px;margin:0;border-radius:50%;background:var(--flx-accent);box-shadow:0 0 0 5px rgba(0,172,228,.18);offset-rotate:0deg;offset-anchor:50% 50%;opacity:0;pointer-events:none;z-index:1 }
+.flx-retrieve-financial-data .flx-dot.flx-go { animation:flx-rf-travel 1.7s ease-in-out infinite }
+@keyframes flx-rf-travel {0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
